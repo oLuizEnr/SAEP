@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico</title>
+</head>
+<body>
+    <h1>Histórico de Movimentações</h1>
+
+    <h4><a href="{% url 'estoque' %}">Voltar</a></h4>
+
+    <table>
+        <tr>
+            <th>Tipo</th>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Data</th>
+            <th>Usuário</th>
+        </tr>
+        {% for movimentacao in movimentacoes %}
+        <tr>
+            <td>{{ movimentacao.tipo }}</td>
+            <td>{{ movimentacao.item }}</td>
+            <td>{{ movimentacao.quantidade }}</td>
+            <td>{{ movimentacao.data }}</td>
+            <td>{{ movimentacao.autor.username }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

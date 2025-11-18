@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos</title>
+</head>
+<body>
+    <h1>Lista dos Produtos</h1>
+
+    <h4><a href="{% url 'inicio' %}">Voltar</a></h4>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Peso</th>
+                <th>Tamanho</th>
+                <th>Material</th>
+                <th>Estoque Mínimo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td>{{ produto.nome }}</td>
+                <td>{{ produto.peso }}</td>
+                <td>{{ produto.tamanho }}</td>
+                <td>{{ produto.estoque_minimo }}</td>
+                <td>
+                    <a href="update/{{ produto.pk }}">Editar</a>
+                    <a href="delete/{{ produto.pk }}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2><a href="{% url 'add_produto' %}">Adicionar Produto</a></h2>
+</body>
+</html>

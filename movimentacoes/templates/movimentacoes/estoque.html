@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque</title>
+
+    <style>
+        .insuficiente {
+            color: #ff0000;
+            background-color: #ffff00;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Gestão de Estoque</h1>
+
+    <h4><a href="{% url 'inicio' %}">Voltar</a></h4>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Estoque Atual</th>
+                <th>Estoque Mínimo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in estoque %}
+            <tr>
+                <td>{{ produto.nome }}</td>
+                {% if produto.qtde_atual < produto.estoque_minimo %}
+                <td class="insuficiente">{{ produto.qtde_atual }}</td>
+                {% else %}
+                <td>{{ produto.qtde_atual }}</td>
+                {% endif %}
+                <td>{{ produto.estoque_minimo }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'criar_movimentacao' %}">Adicionar Movimentação</a>
+    <a href="{% url 'lista_movimentacoes' %}">Histórico de Movimentações</a>
+</body>
+</html>
